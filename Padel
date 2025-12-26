@@ -1,0 +1,87 @@
+import React from "react";
+
+export default function App() { return ( <div className="min-h-screen bg-black text-white font-sans"> {/* Header /} <header className="flex items-center justify-between px-6 py-4 border-b border-zinc-800"> <div className="flex items-center gap-3"> {/ Logo */} <img
+src="/logo-golshot.png"
+alt="GolShot"
+className="h-12 w-auto"
+/> <span className="text-xl font-bold tracking-wide">GolShot</span> </div> <nav className="hidden md:flex gap-6 text-sm"> <a className="hover:text-yellow-400" href="#">Futebol</a> <a className="hover:text-yellow-400" href="#">Padel</a> <a className="hover:text-yellow-400" href="#">Camisetas</a> <a className="hover:text-yellow-400" href="#">Acessórios</a> </nav> <button className="bg-yellow-500 text-black px-4 py-2 rounded-xl font-semibold hover:bg-yellow-400"> Entrar </button> </header>
+
+{/* Hero */}
+  {/* Banner principal */}
+  {/* Banner principal clicável */}
+  <section className="relative w-full cursor-pointer" onClick={() => window.location.href = '#produtos'}>
+    <img
+      src="/banner-1.jpg"
+      alt="Promoção camisetas"
+      className="w-full h-[420px] object-cover"
+    />
+    <div className="absolute inset-0 flex items-center justify-center">
+      <button className="bg-yellow-500 text-black px-8 py-4 rounded-2xl text-xl font-bold shadow-lg hover:bg-yellow-400">
+        Comprar agora
+      </button>
+    </div>
+  </section>
+
+  {/* Banner secundário */}
+  {/* Banner secundário clicável */}
+  <section className="relative w-full cursor-pointer" onClick={() => window.location.href = '#produtos'}>
+    <img
+      src="/banner-2.jpg"
+      alt="Frete grátis Brasil"
+      className="w-full h-[360px] object-cover"
+    />
+    <div className="absolute inset-0 flex items-center justify-center">
+      <button className="bg-black/70 border border-yellow-500 text-yellow-400 px-6 py-3 rounded-xl text-lg font-semibold hover:bg-black">
+        Ver produtos
+      </button>
+    </div>
+  </section>
+
+  {/* Categorias */}
+  <section className="px-6 py-20 max-w-7xl mx-auto">
+    <h2 className="text-3xl font-bold mb-10">Categorias</h2>
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {["Camisetas de Futebol", "Padel", "Acessórios"].map((item) => (
+        <div
+          key={item}
+          className="bg-zinc-900 rounded-2xl p-8 hover:scale-[1.02] transition shadow-lg"
+        >
+          <h3 className="text-xl font-semibold mb-2">{item}</h3>
+          <p className="text-zinc-400 text-sm">
+            Produtos selecionados com design moderno e qualidade profissional.
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* Destaques */}
+  <section className="px-6 py-20 bg-zinc-950">
+    <div className="max-w-7xl mx-auto">
+      <h2 className="text-3xl font-bold mb-10">Destaques</h2>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        {[1, 2, 3, 4].map((i) => (
+          <div
+            key={i}
+            className="bg-zinc-900 rounded-2xl p-4 hover:scale-[1.03] transition"
+          >
+            <div className="h-40 bg-zinc-800 rounded-xl mb-4" />
+            <h3 className="font-semibold">Produto GolShot</h3>
+            <p className="text-sm text-zinc-400">Linha esportiva premium</p>
+            <button className="mt-4 w-full bg-yellow-500 text-black py-2 rounded-xl font-semibold">
+              Comprar
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Footer */}
+  <footer className="border-t border-zinc-800 px-6 py-10 text-center text-sm text-zinc-400">
+    <p>© 2025 GolShot. Todos os direitos reservados.</p>
+    <p className="mt-2">Loja de futebol e padel • Estilo • Performance</p>
+  </footer>
+</div>
+
+); }
